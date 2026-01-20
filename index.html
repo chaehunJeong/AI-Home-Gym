@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 홈트레이닝 - 인공지능 기반 자세 분석으로 집에서 효과적인 운동을 시작하세요. 스쿼트, 런지, 푸쉬업 등 다양한 운동을 AI 트레이너와 함께하세요.">
+    <meta name="keywords" content="홈트레이닝, AI 트레이너, 홈짐, 자세 교정, 스쿼트, 런지, 푸쉬업, 인공지능 운동, home workout, AI fitness, pose detection">
+    <meta name="author" content="AI Home-Gym">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="AI Home-Gym - 인공지능 홈트레이닝">
+    <meta property="og:description" content="AI 기반 실시간 자세 분석으로 효과적인 홈트레이닝을 경험하세요.">
+    <meta property="og:type" content="website">
+    <title>AI Home-Gym - 인공지능 홈트레이닝</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <!-- MoveNet Pose Detection Model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>AI Home-Gym</h1>
+                <span class="tagline">인공지능 홈트레이닝</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#workout">운동하기</a></li>
+                    <li><a href="#guide">가이드</a></li>
+                    <li><a href="#about">소개</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Left Sidebar Ad -->
+            <aside class="sidebar sidebar-left">
+                <div class="ad-container ad-sidebar">
+                    <div class="ad-placeholder">
+                        <!-- Google AdSense Placeholder -->
+                        <p>광고 영역</p>
+                        <p class="ad-size">160x600</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Workout Section -->
+            <section id="workout" class="workout-section">
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <div class="exercise-selector">
+                        <label for="exercise-select">운동 선택:</label>
+                        <select id="exercise-select">
+                            <option value="squat">스쿼트 (Squat)</option>
+                            <option value="lunge">런지 (Lunge)</option>
+                            <option value="pushup">푸쉬업 (Push-up)</option>
+                        </select>
+                    </div>
+                    <button id="start-stop-btn" class="btn btn-primary">
+                        <span class="btn-icon">&#9654;</span>
+                        <span class="btn-text">운동 시작</span>
+                    </button>
+                </div>
+
+                <!-- Video and Canvas Container -->
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div class="video-overlay" id="video-overlay">
+                        <p>카메라를 시작하려면 "운동 시작" 버튼을 클릭하세요</p>
+                    </div>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128170;</div>
+                        <div class="stat-info">
+                            <span class="stat-label">운동 횟수</span>
+                            <span id="exercise-counter" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#11088;</div>
+                        <div class="stat-info">
+                            <span class="stat-label">점수</span>
+                            <span id="score-display" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-wide">
+                        <div class="stat-icon">&#128172;</div>
+                        <div class="stat-info">
+                            <span class="stat-label">자세 피드백</span>
+                            <span id="posture-feedback" class="stat-value feedback-text">운동을 시작하면 실시간 피드백이 표시됩니다.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>운동 진행률</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar Ad -->
+            <aside class="sidebar sidebar-right">
+                <div class="ad-container ad-sidebar">
+                    <div class="ad-placeholder">
+                        <!-- Google AdSense Placeholder -->
+                        <p>광고 영역</p>
+                        <p class="ad-size">160x600</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Guide Section -->
+        <section id="guide" class="guide-section">
+            <h2>운동 가이드</h2>
+            <div class="guide-cards">
+                <div class="guide-card">
+                    <h3>스쿼트</h3>
+                    <p>무릎이 발끝을 넘지 않도록 하고, 허벅지가 바닥과 평행이 될 때까지 앉습니다.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>런지</h3>
+                    <p>한 발을 앞으로 내딛고 양쪽 무릎이 90도가 될 때까지 몸을 낮춥니다.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>푸쉬업</h3>
+                    <p>팔꿈치를 구부려 가슴이 바닥에 가까워질 때까지 내려갑니다. 등은 일직선을 유지합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad -->
+        <div class="ad-container ad-bottom">
+            <div class="ad-placeholder">
+                <!-- Google AdSense Placeholder -->
+                <p>광고 영역</p>
+                <p class="ad-size">728x90</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>AI Home-Gym</h4>
+                <p>인공지능 기반 홈트레이닝 서비스</p>
+            </div>
+            <div class="footer-section">
+                <h4>바로가기</h4>
+                <ul>
+                    <li><a href="#workout">운동하기</a></li>
+                    <li><a href="#guide">가이드</a></li>
+                    <li><a href="#about">소개</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>문의</h4>
+                <p>support@aihomegym.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Home-Gym. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/poseDetection.js"></script>
+    <script src="js/exerciseAnalysis.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

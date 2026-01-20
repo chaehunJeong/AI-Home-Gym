@@ -1,0 +1,9 @@
+# robots.txt for AI Home-Gym
+# https://ai-home-gym.pages.dev
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://ai-home-gym.pages.dev/sitemap.xml

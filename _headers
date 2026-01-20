@@ -1,0 +1,29 @@
+# Cloudflare Pages Headers Configuration
+# https://developers.cloudflare.com/pages/platform/headers/
+
+# All pages
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=()
+
+# Cache static assets (CSS, JS)
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache images and assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML files - shorter cache for updates
+/*.html
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Main page
+/
+  Cache-Control: public, max-age=3600, must-revalidate
